@@ -58,7 +58,50 @@ A fault counts as **harmful** if it raises the model's median Brier score by 0.0
 and scored.
 
 ## Results
-To be filled after the run.
+
+![Detection](results/detection.svg)
+
+**A. Pipeline faults** (50 Cleveland test splits of about 91 rows; full table in `results/summary.md`)
+
+| Fault | Flagged | Median ΔBrier | Median ΔAUROC | Harmful |
+|---|---|---|---|---|
+| clean (false alarms) | **26%** | 0.000 | 0.000 | no |
+| ST depression x10 | 100% | +0.132 | −0.060 | yes |
+| chest pain coded 0-3 | 100% | +0.047 | −0.060 | yes |
+| BP and heart rate swapped | 100% | +0.046 | −0.059 | yes |
+| sex coded 1/2 | 100% | +0.036 | −0.067 | yes |
+| chol in mmol/L | 100% | +0.030 | −0.000 | yes |
+| missing written as 0 | 100% | +0.028 | −0.036 | yes |
+| exercise angina flipped | 100% | +0.017 | −0.025 | no |
+| older case mix | 100% | +0.017 | −0.025 | no |
+| 30% duplicated rows | 100% | +0.003 | −0.004 | no |
+| 25% heart rate missing | 100% | +0.002 | −0.004 | no |
+
+**B. Other hospitals** (contract and model from all 303 Cleveland rows)
+
+| Site | Failed checks | AUROC | Brier |
+|---|---|---|---|
+| Hungary | 10 | 0.878 | 0.133 |
+| Switzerland | 15 | 0.752 | 0.159 |
+| VA Long Beach | 17 | 0.738 | 0.173 |
+
+What this shows:
+1. **Every fault was caught, including all six harmful ones**, in all 50 splits. Unit errors, shifted codes, swapped
+   columns and zero-coded missing values are easy for a contract and costly for the model.
+2. **The contract cannot tell harmful from harmless.** Four faults that barely moved the Brier score were flagged
+   just as often. A failed check means "look at this table", not "the model will be wrong".
+3. **False alarms are the real cost on small tables.** With the thresholds fixed in advance, 26% of clean ~91-row
+   splits were flagged. Ten of the 13 flagged splits failed a range check: two out-of-range rows are already more
+   than 2% of such a table. Small tables need count-based or interval-based limits.
+4. **Failed checks do not rank hospitals by model quality.** Hungary failed 10 checks and the model still scored
+   AUROC 0.878 there, higher than in Cleveland's own test splits. Most failures come from columns that the model does
+   not use (slope, ca, thal are mostly missing) or from case-mix differences.
+
+## Limitations
+- One dataset with small tables. The faults are simulated, applied one at a time and at a fixed strength.
+- "Harmful" is defined by one model (logistic regression on ten attributes) and one threshold (Brier +0.02).
+- The thresholds were not tuned. Tuning them on these splits would lower the false-alarm rate but would also
+  overfit this data.
 
 ## Run
 ```bash
