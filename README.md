@@ -91,10 +91,10 @@ What this shows:
 2. **The contract cannot tell harmful from harmless.** Four faults that barely moved the Brier score were flagged
    just as often. A failed check means "look at this table", not "the model will be wrong".
 3. **False alarms are the real cost on small tables.** With the thresholds fixed in advance, 26% of clean ~91-row
-   splits were flagged. Ten of the 13 flagged splits failed a range check: two out-of-range rows are already more
+   splits were flagged. Nine of the 13 flagged splits failed a range check: two out-of-range rows are already more
    than 2% of such a table. Small tables need count-based or interval-based limits.
 4. **Failed checks do not rank hospitals by model quality.** Hungary failed 10 checks and the model still scored
-   AUROC 0.878 there, higher than in Cleveland's own test splits. Most failures come from columns that the model does
+   AUROC 0.878 there, the best of the three hospitals. Most failures come from columns that the model does
    not use (slope, ca, thal are mostly missing) or from case-mix differences.
 
 ## Limitations
