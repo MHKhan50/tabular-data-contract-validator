@@ -1,0 +1,12 @@
+case,flag_rate,median_d_brier,median_d_auroc,harmful,main_checks
+clean,0.26,0.0,0.0,False,"range, psi"
+chol in mmol/L,1.0,0.030261822063353032,-0.0004859086491738607,True,"range, psi"
+missing written as 0,1.0,0.028483740227472354,-0.03571428571428564,True,"range, psi"
+25% heart rate missing,1.0,0.002158485121054321,-0.003887269193391607,False,"missing, range, psi"
+chest pain coded 0-3,1.0,0.04679074948605949,-0.05952380952380942,True,"psi, category, range"
+sex coded 1/2,1.0,0.03566540299964624,-0.06705539358600582,True,"psi, category, range"
+BP and heart rate swapped,1.0,0.04631462679670687,-0.05928085519922255,True,"psi, range"
+ST depression x10,1.0,0.131733017343725,-0.06049562682215742,True,"range, psi"
+exercise angina flipped,1.0,0.017294006807801035,-0.02502429543245871,False,"psi, range"
+older case mix,1.0,0.017363374958603406,-0.02498738181611132,False,"psi, duplicates, range"
+30% duplicated rows,1.0,0.0025495334563264277,-0.003799942144967705,False,"duplicates, psi, range"

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="860" height="420" fill="white"/>
+<text x="250" y="24" font-size="15" font-weight="bold" fill="#1a1a1a">Share of 50 test splits the contract flagged</text>
+<rect x="250" y="36" width="12" height="12" rx="2" fill="#C8102E"/><text x="268" y="47" fill="#333">harmful fault (Brier +0.02 or more)</text>
+<rect x="500" y="36" width="12" height="12" rx="2" fill="#1F4E9C"/><text x="518" y="47" fill="#333">harmless to the model</text>
+<line x1="250.0" x2="250.0" y1="64" y2="370" stroke="#e5e5e5"/><text x="250.0" y="388" text-anchor="middle" fill="#666">0%</text>
+<line x1="380.0" x2="380.0" y1="64" y2="370" stroke="#e5e5e5"/><text x="380.0" y="388" text-anchor="middle" fill="#666">25%</text>
+<line x1="510.0" x2="510.0" y1="64" y2="370" stroke="#e5e5e5"/><text x="510.0" y="388" text-anchor="middle" fill="#666">50%</text>
+<line x1="640.0" x2="640.0" y1="64" y2="370" stroke="#e5e5e5"/><text x="640.0" y="388" text-anchor="middle" fill="#666">75%</text>
+<line x1="770.0" x2="770.0" y1="64" y2="370" stroke="#e5e5e5"/><text x="770.0" y="388" text-anchor="middle" fill="#666">100%</text>
+<text x="240" y="88" text-anchor="end" fill="#1a1a1a">chol in mmol/L</text><rect x="250" y="75" width="520.0" height="20" rx="3" fill="#C8102E"/><text x="776.0" y="89" fill="#333">100%</text>
+<text x="240" y="118" text-anchor="end" fill="#1a1a1a">missing written as 0</text><rect x="250" y="105" width="520.0" height="20" rx="3" fill="#C8102E"/><text x="776.0" y="119" fill="#333">100%</text>
+<text x="240" y="148" text-anchor="end" fill="#1a1a1a">25% heart rate missing</text><rect x="250" y="135" width="520.0" height="20" rx="3" fill="#1F4E9C"/><text x="776.0" y="149" fill="#333">100%</text>
+<text x="240" y="178" text-anchor="end" fill="#1a1a1a">chest pain coded 0-3</text><rect x="250" y="165" width="520.0" height="20" rx="3" fill="#C8102E"/><text x="776.0" y="179" fill="#333">100%</text>
+<text x="240" y="208" text-anchor="end" fill="#1a1a1a">sex coded 1/2</text><rect x="250" y="195" width="520.0" height="20" rx="3" fill="#C8102E"/><text x="776.0" y="209" fill="#333">100%</text>
+<text x="240" y="238" text-anchor="end" fill="#1a1a1a">BP and heart rate swapped</text><rect x="250" y="225" width="520.0" height="20" rx="3" fill="#C8102E"/><text x="776.0" y="239" fill="#333">100%</text>
+<text x="240" y="268" text-anchor="end" fill="#1a1a1a">ST depression x10</text><rect x="250" y="255" width="520.0" height="20" rx="3" fill="#C8102E"/><text x="776.0" y="269" fill="#333">100%</text>
+<text x="240" y="298" text-anchor="end" fill="#1a1a1a">exercise angina flipped</text><rect x="250" y="285" width="520.0" height="20" rx="3" fill="#1F4E9C"/><text x="776.0" y="299" fill="#333">100%</text>
+<text x="240" y="328" text-anchor="end" fill="#1a1a1a">older case mix</text><rect x="250" y="315" width="520.0" height="20" rx="3" fill="#1F4E9C"/><text x="776.0" y="329" fill="#333">100%</text>
+<text x="240" y="358" text-anchor="end" fill="#1a1a1a">30% duplicated rows</text><rect x="250" y="345" width="520.0" height="20" rx="3" fill="#1F4E9C"/><text x="776.0" y="359" fill="#333">100%</text>
+<line x1="385.2" x2="385.2" y1="64" y2="370" stroke="#E3A800" stroke-width="2" stroke-dasharray="5 4"/><text x="389.2" y="60" fill="#9a7400" font-size="12">clean splits flagged: 26%</text>
+<text x="250" y="412" fill="#666" font-size="12">Contract and model fitted on 70% of the Cleveland data; faults applied to the other 30%.</text></svg>

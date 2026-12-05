@@ -1,0 +1,132 @@
+{
+ "repeats": 50,
+ "harm_brier": 0.02,
+ "corruptions": [
+  {
+   "case": "clean",
+   "flag_rate": 0.26,
+   "median_d_brier": 0.0,
+   "median_d_auroc": 0.0,
+   "harmful": false,
+   "main_checks": "range, psi"
+  },
+  {
+   "case": "chol in mmol/L",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.030261822063353032,
+   "median_d_auroc": -0.0004859086491738607,
+   "harmful": true,
+   "main_checks": "range, psi"
+  },
+  {
+   "case": "missing written as 0",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.028483740227472354,
+   "median_d_auroc": -0.03571428571428564,
+   "harmful": true,
+   "main_checks": "range, psi"
+  },
+  {
+   "case": "25% heart rate missing",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.002158485121054321,
+   "median_d_auroc": -0.003887269193391607,
+   "harmful": false,
+   "main_checks": "missing, range, psi"
+  },
+  {
+   "case": "chest pain coded 0-3",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.04679074948605949,
+   "median_d_auroc": -0.05952380952380942,
+   "harmful": true,
+   "main_checks": "psi, category, range"
+  },
+  {
+   "case": "sex coded 1/2",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.03566540299964624,
+   "median_d_auroc": -0.06705539358600582,
+   "harmful": true,
+   "main_checks": "psi, category, range"
+  },
+  {
+   "case": "BP and heart rate swapped",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.04631462679670687,
+   "median_d_auroc": -0.05928085519922255,
+   "harmful": true,
+   "main_checks": "psi, range"
+  },
+  {
+   "case": "ST depression x10",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.131733017343725,
+   "median_d_auroc": -0.06049562682215742,
+   "harmful": true,
+   "main_checks": "range, psi"
+  },
+  {
+   "case": "exercise angina flipped",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.017294006807801035,
+   "median_d_auroc": -0.02502429543245871,
+   "harmful": false,
+   "main_checks": "psi, range"
+  },
+  {
+   "case": "older case mix",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.017363374958603406,
+   "median_d_auroc": -0.02498738181611132,
+   "harmful": false,
+   "main_checks": "psi, duplicates, range"
+  },
+  {
+   "case": "30% duplicated rows",
+   "flag_rate": 1.0,
+   "median_d_brier": 0.0025495334563264277,
+   "median_d_auroc": -0.003799942144967705,
+   "harmful": false,
+   "main_checks": "duplicates, psi, range"
+  }
+ ],
+ "cross_site": [
+  {
+   "site": "Hungary",
+   "n": 294,
+   "failed_checks": 10,
+   "missing": 3,
+   "range": 0,
+   "category": 0,
+   "psi": 7,
+   "prevalence": 0,
+   "auroc": 0.8781112003211562,
+   "brier": 0.13329922511483736
+  },
+  {
+   "site": "Switzerland",
+   "n": 123,
+   "failed_checks": 15,
+   "missing": 5,
+   "range": 1,
+   "category": 0,
+   "psi": 8,
+   "prevalence": 1,
+   "auroc": 0.7521739130434782,
+   "brier": 0.15929813910363635
+  },
+  {
+   "site": "VA Long Beach",
+   "n": 200,
+   "failed_checks": 17,
+   "missing": 8,
+   "range": 0,
+   "category": 0,
+   "psi": 8,
+   "prevalence": 1,
+   "auroc": 0.7383866298197131,
+   "brier": 0.17282337735091968
+  }
+ ]
+}
