@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabular-data-contract-validator"
+version = "0.1.0"
+description = "Infer a data contract from a development table, check new tables against it, and measure which pipeline faults it catches."
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Muzammal Hussain"}]
+dependencies = ["numpy", "pandas", "scikit-learn"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+tabcontract = "tabcontract.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
