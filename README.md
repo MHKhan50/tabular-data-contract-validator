@@ -1,5 +1,7 @@
 # Tabular Data Contract Validator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128623.svg)](https://doi.org/10.5281/zenodo.25128623)
+
 **Which pipeline faults does a simple data contract catch, and which ones actually hurt the model?**
 
 Version `0.1.0` · Python 3.9+ · numpy, pandas, scikit-learn, scipy · CPU, about a minute
