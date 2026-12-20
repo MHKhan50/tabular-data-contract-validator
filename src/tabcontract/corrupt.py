@@ -1,4 +1,5 @@
 """Realistic pipeline faults applied to a clean table. Each returns a new DataFrame."""
+
 from __future__ import annotations
 
 from typing import Callable, Dict
@@ -7,8 +8,10 @@ import numpy as np
 import pandas as pd
 
 
-def chol_mmol(df, rng):        # a site reports cholesterol in mmol/L instead of mg/dL
-    d = df.copy(); d["chol"] = (d["chol"] / 38.67).round(2); return d
+def chol_mmol(df, rng):  # a site reports cholesterol in mmol/L instead of mg/dL
+    d = df.copy()
+    d["chol"] = (d["chol"] / 38.67).round(2)
+    return d
 
 
 def missing_as_zero(df, rng):  # "not measured" written as 0
@@ -19,24 +22,34 @@ def missing_as_zero(df, rng):  # "not measured" written as 0
     return d
 
 
-def missing_spike(df, rng):    # an export drops a quarter of the heart-rate values
-    d = df.copy(); d.loc[rng.random(len(d)) < 0.25, "thalach"] = np.nan; return d
+def missing_spike(df, rng):  # an export drops a quarter of the heart-rate values
+    d = df.copy()
+    d.loc[rng.random(len(d)) < 0.25, "thalach"] = np.nan
+    return d
 
 
-def cp_zero_based(df, rng):    # chest-pain type coded 0-3 instead of 1-4
-    d = df.copy(); d["cp"] = d["cp"] - 1; return d
+def cp_zero_based(df, rng):  # chest-pain type coded 0-3 instead of 1-4
+    d = df.copy()
+    d["cp"] = d["cp"] - 1
+    return d
 
 
-def sex_one_two(df, rng):      # sex coded 1/2 instead of 0/1
-    d = df.copy(); d["sex"] = d["sex"] + 1; return d
+def sex_one_two(df, rng):  # sex coded 1/2 instead of 0/1
+    d = df.copy()
+    d["sex"] = d["sex"] + 1
+    return d
 
 
-def column_swap(df, rng):      # resting blood pressure and maximum heart rate swapped
-    d = df.copy(); d["trestbps"], d["thalach"] = df["thalach"].values, df["trestbps"].values; return d
+def column_swap(df, rng):  # resting blood pressure and maximum heart rate swapped
+    d = df.copy()
+    d["trestbps"], d["thalach"] = df["thalach"].values, df["trestbps"].values
+    return d
 
 
-def oldpeak_x10(df, rng):      # ST depression stored in tenths of a millimetre
-    d = df.copy(); d["oldpeak"] = d["oldpeak"] * 10; return d
+def oldpeak_x10(df, rng):  # ST depression stored in tenths of a millimetre
+    d = df.copy()
+    d["oldpeak"] = d["oldpeak"] * 10
+    return d
 
 
 def older_population(df, rng):  # a genuine case-mix shift: patients aged 55 and over oversampled
@@ -45,11 +58,13 @@ def older_population(df, rng):  # a genuine case-mix shift: patients aged 55 and
     return df.iloc[idx].reset_index(drop=True)
 
 
-def exang_flipped(df, rng):    # yes/no meaning reversed for exercise angina
-    d = df.copy(); d["exang"] = 1 - d["exang"]; return d
+def exang_flipped(df, rng):  # yes/no meaning reversed for exercise angina
+    d = df.copy()
+    d["exang"] = 1 - d["exang"]
+    return d
 
 
-def row_duplicates(df, rng):   # the same 30% of rows exported twice
+def row_duplicates(df, rng):  # the same 30% of rows exported twice
     extra = df.sample(frac=0.3, random_state=int(rng.integers(1 << 30)))
     return pd.concat([df, extra], ignore_index=True)
 

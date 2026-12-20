@@ -1,5 +1,7 @@
 # Tabular Data Contract Validator
 
+[![CI](https://github.com/MHKhan50/tabular-data-contract-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/tabular-data-contract-validator/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128623.svg)](https://doi.org/10.5281/zenodo.25128623)
 
 **Which pipeline faults does a simple data contract catch, and which ones actually hurt the model?**
@@ -115,12 +117,25 @@ Outputs: `results/summary.md`, `summary.json`, `corruption_summary.csv`, `corrup
 Use on your own table:
 ```python
 from tabcontract import contract as C
+
 con = C.infer(dev_df, numeric=[...], categorical=[...], target="label")
 problems = C.failed(C.validate(con, new_df))
 ```
 
 ## Licence and citation
 Code: MIT. See `CITATION.cff`. The UCI data keeps its own licence (CC BY 4.0).
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # tabcontract --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 

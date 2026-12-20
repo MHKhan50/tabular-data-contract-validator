@@ -2,6 +2,7 @@
 
 The files are downloaded from the UCI repository on first use and cached; nothing is committed.
 """
+
 from __future__ import annotations
 
 import io
@@ -14,8 +15,22 @@ from typing import Dict, Optional
 import numpy as np
 import pandas as pd
 
-COLUMNS = ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
-           "thalach", "exang", "oldpeak", "slope", "ca", "thal", "num"]
+COLUMNS = [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal",
+    "num",
+]
 SITES = {"cleveland": "Cleveland", "hungarian": "Hungary", "switzerland": "Switzerland", "va": "VA Long Beach"}
 NUMERIC = ["age", "trestbps", "chol", "thalach", "oldpeak"]
 CATEGORICAL = ["sex", "cp", "fbs", "restecg", "exang", "slope", "ca", "thal"]
@@ -30,8 +45,13 @@ CACHE = Path(os.environ.get("TABCONTRACT_CACHE", Path.home() / ".cache" / "tabco
 
 
 def _parse(raw: bytes, site: str) -> pd.DataFrame:
-    df = pd.read_csv(io.StringIO(raw.decode("latin-1")), header=None, names=COLUMNS,
-                     na_values=["?", "-9", "-9.0"], skipinitialspace=True)
+    df = pd.read_csv(
+        io.StringIO(raw.decode("latin-1")),
+        header=None,
+        names=COLUMNS,
+        na_values=["?", "-9", "-9.0"],
+        skipinitialspace=True,
+    )
     df = df.apply(pd.to_numeric, errors="coerce")
     df["site"] = site
     return df
@@ -56,7 +76,7 @@ def load_heart(folder: Optional[str] = None) -> pd.DataFrame:
         for s, raw in _fetch().items():
             paths[s].write_bytes(raw)
     df = pd.concat([_parse(paths[s].read_bytes(), SITES[s]) for s in SITES], ignore_index=True)
-    for col in ("chol", "trestbps"):          # 0 means "not measured" in the Switzerland and VA files
+    for col in ("chol", "trestbps"):  # 0 means "not measured" in the Switzerland and VA files
         df.loc[df[col] == 0, col] = np.nan
     df["target"] = (df["num"] > 0).astype(int)
     return df.drop(columns="num")

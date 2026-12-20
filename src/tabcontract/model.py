@@ -12,11 +12,16 @@ from .data import MODEL_CATEGORICAL, MODEL_NUMERIC
 
 
 def make_model():
-    pre = ColumnTransformer([
-        ("num", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), MODEL_NUMERIC),
-        ("cat", make_pipeline(SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore")),
-         MODEL_CATEGORICAL),
-    ])
+    pre = ColumnTransformer(
+        [
+            ("num", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), MODEL_NUMERIC),
+            (
+                "cat",
+                make_pipeline(SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore")),
+                MODEL_CATEGORICAL,
+            ),
+        ]
+    )
     return make_pipeline(pre, LogisticRegression(max_iter=2000))
 
 

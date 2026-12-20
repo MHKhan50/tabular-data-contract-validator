@@ -2,25 +2,25 @@
 
 Thresholds are fixed constants, chosen before any cross-site data was examined.
 """
+
 from __future__ import annotations
 
 import json
-import math
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 import pandas as pd
 from scipy.stats import chi2
 
-MISSING_TOL = 0.10        # missing share may rise by at most 10 percentage points
-RANGE_TOL = 0.02          # at most 2% of values outside the plausible range
-RANGE_PAD = 0.10          # plausible range = development min/max widened by 10% of the development range per side
-CATEGORY_TOL = 0.02       # at most 2% of values in an unseen category
-PSI_FAIL = 0.25           # population stability index above this fails ...
-PSI_ALPHA = 0.01          # ... and only if it is also above its sampling critical value at this level (Bonferroni over columns)
-DUPLICATE_TOL = 0.05      # exact duplicate rows may rise by at most 5 percentage points
-PREVALENCE_TOL = 0.15     # label prevalence may move by at most 15 points (only when labels exist)
+MISSING_TOL = 0.10  # missing share may rise by at most 10 percentage points
+RANGE_TOL = 0.02  # at most 2% of values outside the plausible range
+RANGE_PAD = 0.10  # plausible range = development min/max widened by 10% of the development range per side
+CATEGORY_TOL = 0.02  # at most 2% of values in an unseen category
+PSI_FAIL = 0.25  # population stability index above this fails ...
+PSI_ALPHA = 0.01  # ... and only if it is also above its sampling critical value at this level (Bonferroni over columns)
+DUPLICATE_TOL = 0.05  # exact duplicate rows may rise by at most 5 percentage points
+PREVALENCE_TOL = 0.15  # label prevalence may move by at most 15 points (only when labels exist)
 N_BINS = 10
 
 
@@ -47,16 +47,24 @@ def infer(df: pd.DataFrame, numeric: Sequence[str], categorical: Sequence[str], 
         x = df[c].dropna().to_numpy(float)
         edges = np.unique(np.quantile(x, np.linspace(0, 1, N_BINS + 1)[1:-1])) if len(x) else np.array([])
         counts = np.bincount(np.searchsorted(edges, x, side="right"), minlength=len(edges) + 1)
-        cols[c] = {"kind": "numeric", "missing": float(df[c].isna().mean()),
-                   "min": float(x.min()) if len(x) else None, "max": float(x.max()) if len(x) else None,
-                   "edges": edges.tolist(), "ref": (counts / max(counts.sum(), 1)).tolist()}
+        cols[c] = {
+            "kind": "numeric",
+            "missing": float(df[c].isna().mean()),
+            "min": float(x.min()) if len(x) else None,
+            "max": float(x.max()) if len(x) else None,
+            "edges": edges.tolist(),
+            "ref": (counts / max(counts.sum(), 1)).tolist(),
+        }
     for c in categorical:
         vc = df[c].dropna().value_counts(normalize=True).sort_index()
-        cols[c] = {"kind": "categorical", "missing": float(df[c].isna().mean()),
-                   "levels": [float(v) for v in vc.index], "ref": vc.tolist()}
+        cols[c] = {
+            "kind": "categorical",
+            "missing": float(df[c].isna().mean()),
+            "levels": [float(v) for v in vc.index],
+            "ref": vc.tolist(),
+        }
     feats = list(numeric) + list(categorical)
-    out = {"version": 1, "n_rows": int(len(df)), "columns": cols,
-           "duplicates": float(df[feats].duplicated().mean())}
+    out = {"version": 1, "n_rows": int(len(df)), "columns": cols, "duplicates": float(df[feats].duplicated().mean())}
     if target is not None:
         out["target"] = {"name": target, "prevalence": float(df[target].mean())}
     return out
@@ -104,7 +112,11 @@ def validate(contract: Dict, df: pd.DataFrame) -> List[Check]:
             nb = len(levels)
         lim = psi_limit(n_ref, len(x), nb, n_tests)
         res.append(Check(c, "psi", psi, lim, psi <= lim))
-    extra = [c for c in df.columns if c not in contract["columns"] and c not in ("site", contract.get("target", {}).get("name"))]
+    extra = [
+        c
+        for c in df.columns
+        if c not in contract["columns"] and c not in ("site", contract.get("target", {}).get("name"))
+    ]
     for c in extra:
         res.append(Check(c, "schema", 1.0, 0.0, False))
     feats = [c for c in contract["columns"] if c in df.columns]
