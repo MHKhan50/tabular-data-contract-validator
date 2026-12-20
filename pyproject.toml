@@ -9,7 +9,7 @@ description = "Infer a data contract from a development table, check new tables 
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [{name = "Muzammal Hussain"}]
-dependencies = ["numpy", "pandas", "scikit-learn"]
+dependencies = ["numpy", "pandas", "scikit-learn", "scipy"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]

@@ -1,7 +1,7 @@
 .PHONY: install test lint format run docker
 
 install:
-	python -m pip install "numpy" "pandas" "scikit-learn" "pytest>=7"
+	python -m pip install "numpy" "pandas" "scikit-learn" "scipy" "pytest>=7"
 	python -m pip install -e .
 
 test:
